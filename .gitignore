@@ -157,7 +157,9 @@ coverage/
 # Rust
 /target/
 **/*.rs.bk
-Cargo.lock
+
+# Build output
+/server/dist/
 
 # IDE
 .idea/
