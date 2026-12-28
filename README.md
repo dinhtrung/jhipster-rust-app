@@ -59,6 +59,30 @@ docker build -t jhipsterRustApp .
 docker run -p 8080:8080 jhipsterRustApp
 ```
 
+## Regenerating
+
+This project was generated with `generator-jhipster-rust` 1.0.1. That blueprint declares JHipster 9.0.0 while this project uses JHipster 9.5.0, so pass `--skip-checks` on every generation command:
+
+```bash
+jhipster-rust app --base-name jhipsterRustApp --application-type monolith \
+  --client-framework angular --defaults --skip-install --skip-checks
+```
+
+`--defaults` pins SQLite + JWT. To pick another database or auth provider, drop `--defaults` and answer the prompts (still add `--skip-checks`). Note that `--db` and `--auth` are silently overridden by `--defaults`.
+
+For a microservice or a React/Vue client, pass `--application-type microservice` or `--client-framework react|vue` instead.
+
+## Serving the built Angular app from Rust
+
+By default `cargo run` serves a welcome page and the Angular dev server (`npm start`) serves the UI. To serve the production build from Rust instead:
+
+```bash
+npm run build
+SERVE_STATIC_FILES=true STATIC_FILES_DIR=server/dist/static cargo run
+```
+
+Then open http://localhost:8080.
+
 ## Testing
 
 ```bash
