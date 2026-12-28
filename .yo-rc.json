@@ -1,0 +1,28 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "backendType": "Rust",
+    "baseName": "jhipsterRustApp",
+    "blueprints": [
+      {
+        "name": "generator-jhipster-rust",
+        "version": "1.0.1"
+      }
+    ],
+    "clientFramework": "angular",
+    "creationTimestamp": 1798418300506,
+    "databaseType": "sql",
+    "defaultCommand": "app",
+    "devDatabaseType": "sqlite",
+    "entities": [],
+    "jhipsterVersion": "9.5.0",
+    "languages": ["en"],
+    "nativeLanguage": "en",
+    "withAdminUi": false
+  },
+  "generator-jhipster-rust": {
+    "blueprintVersion": "1.0.1",
+    "rustVersion": "1.75.0"
+  }
+}

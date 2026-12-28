@@ -1,0 +1,37 @@
+# This configuration is intended for development purpose, it's **your** responsibility to harden it for production
+name: jhipsterrustapp
+services:
+  app:
+    image: jhipsterrustapp
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      - RUST_LOG=info
+      - APP_ENV=development
+      - DATABASE_URL=sqlite:///app/target/db/jhipsterrustapp.db
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8080
+      - JWT_SECRET=${JWT_SECRET:-}
+    ports:
+      - 127.0.0.1:8080:8080
+    volumes:
+      - sqlite-data:/app/target/db
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -f
+        - http://localhost:8080/api/health
+      interval: 5s
+      timeout: 5s
+      retries: 40
+    depends_on:
+      postgresql:
+        condition: service_healthy
+  postgresql:
+    extends:
+      file: ./postgresql.yml
+      service: postgresql
+volumes:
+  sqlite-data: null

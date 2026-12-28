@@ -1,0 +1,7 @@
+# Auto-copied by scripts/copy-swagger-ui-assets.cjs (do not commit)
+swagger-ui-bundle.js
+swagger-ui-standalone-preset.js
+swagger-ui.css
+favicon-16x16.png
+favicon-32x32.png
+axios.min.js
